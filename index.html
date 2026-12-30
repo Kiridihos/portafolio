@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Portafolio de Diego Alexander Fino Ariza: líder de TI en biometría facial y desarrollador full stack.">
+<style>*{box-sizing:border-box}body{margin:0}</style>
+<title>Diego Fino, portafolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Recorrido: un escáner biométrico; la cámara 3D avanza por estaciones, el contenido flota delante */
+:root{color-scheme:dark;--bg:#04070f;--panel:rgba(10,18,34,.78);--line:rgba(120,190,255,.2);--fg:#eaf2ff;--muted:#9db0cc;--cyan:#3ee6ff;--violet:#8f7bff;
+--display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+section{min-height:100vh;display:flex;align-items:center;perspective:1200px;padding-block:96px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+.col{max-width:600px;min-width:0;transform-style:preserve-3d;will-change:transform}
+section.right .col{margin-left:auto}
+section.wide .col{max-width:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,5vw,3.2rem);margin-bottom:20px}
+h3{font-size:1.15rem}
+p{margin:12px 0;color:var(--muted)}
+.tag{font:13px var(--mono);color:var(--cyan);margin-bottom:14px;display:block}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.panel p:last-child,.panel ul:last-child{margin-bottom:0}
+ul{padding-left:18px;color:var(--muted)}li{margin:4px 0}li::marker{color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{font:13px var(--mono);color:var(--fg);border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:4px 10px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}
+.stats b{display:block;font:700 2rem var(--display);color:var(--cyan)}
+.stats span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.when{font:12px var(--mono);color:var(--cyan);display:block;margin-bottom:8px}
+.btn{display:inline-block;font:600 15px var(--body);padding:11px 18px;border-radius:8px;border:1px solid var(--cyan);color:var(--fg);background:transparent;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--cyan);color:#021018}
+.btn:hover{box-shadow:0 0 22px rgba(62,230,255,.45)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+a.repo{display:block;color:inherit;text-decoration:none}a.repo:hover{border-color:var(--cyan)}a.repo p{font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.mail{font:clamp(14px,4vw,20px) var(--mono);overflow-wrap:anywhere;user-select:all;color:var(--fg)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;gap:16px;justify-content:space-between;align-items:center;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(var(--bg),transparent)}
+header a{color:var(--muted);text-decoration:none;font:13px var(--mono)}header a:hover{color:var(--cyan)}
+header nav{display:flex;gap:16px;flex-wrap:wrap}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cyan),var(--violet));z-index:6}
+.hint{font:12px var(--mono);color:var(--muted);margin-top:36px}
+@media(max-width:820px){.grid,.two{grid-template-columns:minmax(0,1fr)}header nav a:not(:last-child){display:none}section.intro{align-items:flex-end}section{padding-block:80px}.col:not(.plain){text-shadow:0 1px 8px var(--bg)}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header><a href="#inicio">DF // Diego Fino</a><nav><a href="#biometria">Biometría</a><a href="#formacion">Formación</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav></header>
+<main>
+<section id="inicio" class="intro"><div class="wrap"><div class="col">
+<span class="tag">Bogotá, Colombia</span>
+<h1>Diego Alexander <span class="grad">Fino Ariza</span></h1>
+<p style="font-size:1.15rem;color:var(--fg)">Líder de TI en biometría facial y Full Stack Software Engineer.</p>
+<p>Uno el desarrollo de software con la seguridad y la infraestructura para que los sistemas de identidad funcionen de forma confiable.</p>
+<div class="stats"><div><b>2018</b><span>en tecnología desde</span></div><div><b>2023</b><span>desarrollando software en Thomas</span></div><div><b>39</b><span>repositorios en GitHub</span></div></div>
+<p class="hint">Desliza para iniciar el recorrido ↓</p>
+</div></div></section>
+
+<section id="biometria" class="right"><div class="wrap"><div class="col">
+<span class="tag">Rol actual · febrero 2026 a hoy</span>
+<h2>Líder de TI, <span class="grad">biometría facial</span></h2>
+<p>Thomas Greg and Sons. Lidero la gestión tecnológica del componente de biometría facial y respondo por la disponibilidad, seguridad y correcto funcionamiento de los sistemas de identificación.</p>
+<div class="panel"><ul>
+<li>Coordinación técnica de la autenticación biométrica facial</li>
+<li>Supervisión de infraestructura, integración y rendimiento</li>
+<li>Gestión de incidentes en los procesos de validación de identidad</li>
+<li>Controles de seguridad y protección de datos</li>
+<li>Monitoreo de disponibilidad, precisión y tiempos de respuesta</li>
+<li>Evaluación de riesgos y mitigación de vulnerabilidades</li>
+<li>Articulación entre desarrollo, infraestructura y negocio</li>
+</ul></div>
+</div></div></section>
+
+<section id="formacion"><div class="wrap"><div class="col">
+<span class="tag">Formación destacada · 2025 a 2026</span>
+<h2>Magíster en desarrollo de <span class="grad">aplicaciones y servicios web</span></h2>
+<p>Máster Universitario, VIU (Universidad Internacional de Valencia).</p>
+<div class="panel"><h3>Ingeniero de Sistemas</h3><p>Universidad Jorge Tadeo Lozano, 2019 a 2023</p></div>
+<div class="panel" style="margin-top:12px"><h3>Técnico en mantenimiento de equipos de cómputo</h3><p>SENA, 2018 a 2019</p></div>
+<ul class="chips"><li>DevSecOps Certified Associate</li><li>Java Spring</li><li>Azure DevOps: CI/CD</li><li>JavaScript práctico</li></ul>
+</div></div></section>
+
+<section id="experiencia" class="wide"><div class="wrap"><div class="col plain">
+<span class="tag">Trayectoria</span>
+<h2>De soporte e infraestructura a <span class="grad">liderar tecnología</span></h2>
+<div class="grid">
+<article class="panel"><span class="when">feb 2026 a hoy</span><h3>Líder de TI, biometría facial</h3><p>Thomas Greg and Sons</p></article>
+<article class="panel"><span class="when">nov 2025 a feb 2026</span><h3>Software Development Engineer II</h3><p>Thomas Processing &amp; Systems. Soluciones full stack de extremo a extremo.</p></article>
+<article class="panel"><span class="when">sep 2023 a nov 2025</span><h3>Ingeniero de desarrollo para calidad</h3><p>Thomas Processing &amp; Systems. DevOps, automatización y pruebas web y móviles, incluidos aplicativos del proceso electoral.</p></article>
+<article class="panel"><span class="when">mar a ago 2023</span><h3>Ingeniero de sistemas</h3><p>Thomas Processing &amp; Systems</p></article>
+<article class="panel"><span class="when">oct a nov 2022</span><h3>Webmaster</h3><p>Asociación Colombiana de Ingenieros de Sistemas. Sitio en Drupal, servidores AWS y Google Workspace.</p></article>
+<article class="panel"><span class="when">dic 2019 a sep 2022</span><h3>Consultor técnico independiente</h3><p>Soporte 24/7, servidores, redes y bases de datos, con personal a cargo.</p></article>
+<article class="panel"><span class="when">ene a jun 2019</span><h3>Auxiliar de sistemas</h3><p>Clínica Vascular Navarra. Soporte remoto, VPN y copias de seguridad.</p></article>
+<article class="panel"><span class="when">jul 2018 a dic 2019</span><h3>Auxiliar de sistemas</h3><p>Centro Nacional de Oncología. Help desk, telefonía IP y redes.</p></article>
+</div></div></div></section>
+
+<section id="habilidades" class="right"><div class="wrap"><div class="col">
+<span class="tag">Habilidades</span>
+<h2>Con qué <span class="grad">construyo</span></h2>
+<div class="panel"><h3>Desarrollo</h3><ul class="chips"><li>Node.js</li><li>TypeScript</li><li>Angular</li><li>React</li><li>React Native</li><li>Java</li><li>Python</li><li>Microservicios</li></ul></div>
+<div class="panel" style="margin-top:12px"><h3>Datos, DevOps y seguridad</h3><ul class="chips"><li>SQL / NoSQL</li><li>Oracle</li><li>Docker</li><li>Linux</li><li>CI/CD</li><li>Terraform</li><li>Sistemas de autenticación</li></ul></div>
+<div class="panel" style="margin-top:12px"><h3>Liderazgo</h3><ul class="chips"><li>Gestión de proyectos</li><li>Gestión de incidentes</li><li>Gestión de riesgos</li></ul></div>
+</div></div></section>
+
+<section id="proyectos" class="wide"><div class="wrap"><div class="col plain">
+<span class="tag">github.com/Kiridihos</span>
+<h2>Código que puedes <span class="grad">revisar</span></h2>
+<div class="grid">
+<a class="panel repo" target="_blank" rel="noopener" href="https://github.com/Kiridihos/ecommerce-challenge-tps-backend"><span class="when">Java · Spring Boot</span><h3>E-commerce: backend</h3><p>Backend de un reto de comercio electrónico.</p></a>
+<a class="panel repo" target="_blank" rel="noopener" href="https://github.com/Kiridihos/ecommerce-ch-challenge-tps-frontend"><span class="when">TypeScript</span><h3>E-commerce: frontend</h3><p>Interfaz para el backend del mismo reto.</p></a>
+<a class="panel repo" target="_blank" rel="noopener" href="https://github.com/Kiridihos/ecommerce-ch-challenge-tps-db"><span class="when">Contenedores</span><h3>E-commerce: base de datos</h3><p>Despliegue de base de datos contenerizada.</p></a>
+<a class="panel repo" target="_blank" rel="noopener" href="https://github.com/Kiridihos/Terraform-MySQL-AWSDeploy"><span class="when">HCL · Terraform</span><h3>MySQL en AWS</h3><p>Infraestructura como código para desplegar en la nube.</p></a>
+<a class="panel repo" target="_blank" rel="noopener" href="https://github.com/Kiridihos/mcp-proyect"><span class="when">MCP · IA</span><h3>Asistentes con MCP</h3><p>Proyecto para ampliar las habilidades de Gemini y/o Alexa mediante MCP.</p></a>
+<a class="panel repo" target="_blank" rel="noopener" href="https://github.com/Kiridihos/viu-test-case-generator"><span class="when">TypeScript</span><h3>Generador de casos de prueba</h3><p>Repositorio viu-test-case-generator.</p></a>
+</div>
+<div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://github.com/Kiridihos?tab=repositories">Ver todos los repositorios</a></div>
+</div></div></section>
+
+<section id="contacto"><div class="wrap"><div class="col">
+<span class="tag">Contacto</span>
+<h2>Hablemos de <span class="grad">tu próximo proyecto</span></h2>
+<div class="panel"><div class="mail" id="mail">diego.alexander.fino@gmail.com</div>
+<div class="actions"><button class="btn solid" id="copy" type="button">Copiar correo</button><a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/diegofino/">LinkedIn</a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Kiridihos">GitHub</a></div></div>
+</div></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var btn=document.getElementById('copy');
+btn.addEventListener('click',function(){
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Seleccionado, cópialo'}
+  try{navigator.clipboard.writeText('diego.alexander.fino@gmail.com').then(function(){btn.textContent='Correo copiado'},sel)}catch(e){sel()}
+});
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.getElementById('bar'),secs=[].slice.call(document.querySelectorAll('section'));
+var renderer;
+try{if(window.THREE)renderer=new THREE.WebGLRenderer({canvas:document.getElementById('scene'),antialias:true,alpha:true})}catch(e){}
+/* tarjetas que llegan desde la profundidad */
+function cards(){
+  var h=innerHeight,max=document.documentElement.scrollHeight-h;
+  bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
+  if(reduce)return;
+  secs.forEach(function(s){
+    var r=s.getBoundingClientRect(),c=s.querySelector('.col');
+    /* solo se desvanece el borde que entra o sale; el centro queda plano y legible */
+    var enter=Math.max(0,Math.min(1,(r.top-h*.25)/(h*.75))),leave=Math.max(0,Math.min(1,(h*.6-r.bottom)/(h*.6)));
+    var side=s.classList.contains('right')?-1:1;
+    c.style.opacity=1-Math.max(enter,leave)*.9;
+    c.style.transform=(enter||leave)?'translate3d(0,0,'+(-(enter*420)+leave*180)+'px) rotateY('+(enter*14*side)+'deg) rotateX('+(leave*8)+'deg)':'none';
+  });
+}
+addEventListener('scroll',cards,{passive:true});addEventListener('resize',cards);cards();
+if(!renderer)return;
+
+var scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x04070f,.028);
+var cam=new THREE.PerspectiveCamera(55,1,.1,200);
+var CY=0x3ee6ff,VI=0x8f7bff,GAP=22,N=secs.length;
+function pts(arr,color,size,op){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));return new THREE.Points(g,new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}))}
+function lines(arr,color,op){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:color,transparent:true,opacity:op}))}
+function rnd(a){return (Math.random()-.5)*a}
+
+/* polvo y anillos del túnel */
+var dust=[];for(var i=0;i<2600;i++)dust.push(rnd(60),rnd(36),12-Math.random()*(GAP*N+10));
+scene.add(pts(dust,0x88aaff,.07,.75));
+var rings=[];for(i=0;i<N*3;i++){var ring=new THREE.Mesh(new THREE.TorusGeometry(9,.015,6,6),new THREE.MeshBasicMaterial({color:i%2?CY:VI,transparent:true,opacity:.28}));ring.position.z=-i*GAP/3;ring.rotation.z=i*.22;scene.add(ring);rings.push(ring)}
+
+/* rostro de malla: la firma biométrica */
+function face(){
+  var g=new THREE.Group(),P=[],L=[],R=40,C=44,grid=[];
+  function bump(u,v,cu,cv,su,sv){return Math.exp(-(Math.pow((u-cu)/su,2)+Math.pow((v-cv)/sv,2)))}
+  function surf(u,v){var th=u*1.45,w=Math.sqrt(Math.max(0,1-v*v*.92))*(v<0?1+v*.22:1);
+      var x=Math.sin(th)*w*2.5,y=v*3.3,z=Math.cos(th)*w*2.1;
+      z+=.85*bump(u,v,0,-.08,.09,.2)+.35*bump(u,v,0,.12,.07,.22);
+      z-=.45*(bump(u,v,-.28,.18,.14,.09)+bump(u,v,.28,.18,.14,.09));
+      z+=.2*(bump(u,v,-.27,.32,.22,.06)+bump(u,v,.27,.32,.22,.06));
+      z+=.28*bump(u,v,0,-.4,.22,.035)-.2*bump(u,v,0,-.46,.24,.025)+.22*bump(u,v,0,-.52,.2,.035)+.25*bump(u,v,0,-.74,.2,.09);
+      return [x,y,z];}
+  for(var a=0;a<=R;a++){grid[a]=[];for(var b=0;b<=C;b++){var q=surf(b/C*2-1,a/R*2-1);grid[a][b]=q;P.push(q[0],q[1],q[2]);}}
+  var F=[],M=[];
+  function path(list){var prev;for(var i=0;i<list.length-1;i++)for(var j=0;j<=6;j++){var t=j/6,q=surf(list[i][0]+(list[i+1][0]-list[i][0])*t,list[i][1]+(list[i+1][1]-list[i][1])*t);q[2]+=.07;if(prev&&(j>0))F.push.apply(F,prev.concat(q));prev=q;}
+    list.forEach(function(c){var q=surf(c[0],c[1]);M.push(q[0],q[1],q[2]+.1)})}
+  [-1,1].forEach(function(d){
+    path([[d*.13,.18],[d*.2,.23],[d*.32,.235],[d*.43,.18],[d*.32,.135],[d*.2,.14],[d*.13,.18]]);
+    path([[d*.1,.3],[d*.25,.36],[d*.4,.35],[d*.52,.29]]);
+    M.push.apply(M,surf(d*.28,.185).map(function(n,i){return i==2?n+.2:n}));});
+  path([[0,.28],[0,.1],[0,-.08]]);path([[-.13,-.18],[-.07,-.22],[0,-.2],[.07,-.22],[.13,-.18]]);
+  path([[-.24,-.46],[-.1,-.4],[0,-.42],[.1,-.4],[.24,-.46],[.1,-.55],[0,-.57],[-.1,-.55],[-.24,-.46]]);path([[-.24,-.46],[0,-.47],[.24,-.46]]);
+  path([[-.86,.2],[-.78,-.32],[-.52,-.68],[-.2,-.88],[0,-.91],[.2,-.88],[.52,-.68],[.78,-.32],[.86,.2]]);
+  g.add(lines(F,0xbff6ff,.95));g.add(pts(M,0xffffff,.17,1));
+  for(a=0;a<=R;a+=2)for(b=0;b<=C;b+=2){var p=grid[a][b];if(a+2<=R)L.push.apply(L,p.concat(grid[a+2][b]));if(b+2<=C){L.push.apply(L,p.concat(grid[a][b+2]));if(a+2<=R)L.push.apply(L,p.concat(grid[a+2][b+2]))}}
+  g.add(pts(P,CY,.035,.55));g.add(lines(L,VI,.16));
+  var scan=new THREE.Mesh(new THREE.PlaneGeometry(6,.05),new THREE.MeshBasicMaterial({color:CY,transparent:true,opacity:.9,blending:THREE.AdditiveBlending}));scan.position.z=3;g.add(scan);
+  var k=[],s=3.2,l=.9,h=3.7;[[-1,1],[1,1],[-1,-1],[1,-1]].forEach(function(q){k.push(q[0]*s,q[1]*h,1,q[0]*(s-l),q[1]*h,1,q[0]*s,q[1]*h,1,q[0]*s,q[1]*(h-l),1)});
+  g.add(lines(k,CY,.9));g.userData.scan=scan;return g;
+}
+function wire(geo,color,op){return new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:color,transparent:true,opacity:op}))}
+function globe(){var g=new THREE.Group();g.add(wire(new THREE.IcosahedronGeometry(3,1),CY,.55));g.add(wire(new THREE.IcosahedronGeometry(1.5,0),VI,.9));
+  [0,1,2].forEach(function(i){var t=new THREE.Mesh(new THREE.TorusGeometry(3.9+i*.4,.02,6,90),new THREE.MeshBasicMaterial({color:VI,transparent:true,opacity:.6}));t.rotation.set(1.2+i*.5,i*.7,0);g.add(t)});return g}
+function helix(){var g=new THREE.Group(),P=[],L=[],prev;for(var i=0;i<90;i++){var t=i*.22,p=[Math.cos(t)*3,i*.09-4,Math.sin(t)*3];P.push.apply(P,p);if(prev)L.push.apply(L,prev.concat(p));prev=p;if(i%11==0){var n=wire(new THREE.OctahedronGeometry(.4),CY,1);n.position.set(p[0],p[1],p[2]);g.add(n)}}g.add(pts(P,CY,.14,1));g.add(lines(L,VI,.6));return g}
+function cubes(){var g=new THREE.Group();for(var i=0;i<34;i++){var c=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.8,.8,.8)),new THREE.LineBasicMaterial({color:i%3?CY:VI,transparent:true,opacity:.75}));c.position.set(rnd(8),rnd(7),rnd(6));c.rotation.set(rnd(3),rnd(3),0);g.add(c)}return g}
+function net(){var g=new THREE.Group(),n=[],P=[],L=[];for(var i=0;i<60;i++){var v=new THREE.Vector3(rnd(9),rnd(7),rnd(6));n.push(v);P.push(v.x,v.y,v.z)}
+  for(i=0;i<60;i++)for(var j=i+1;j<60;j++)if(n[i].distanceTo(n[j])<2.4)L.push(n[i].x,n[i].y,n[i].z,n[j].x,n[j].y,n[j].z);
+  g.add(pts(P,CY,.18,1));g.add(lines(L,VI,.45));return g}
+var knot=function(){var g=new THREE.Group();g.add(wire(new THREE.TorusKnotGeometry(2.4,.6,90,10),CY,.3));return g};
+var models=[face(),face(),globe(),helix(),cubes(),net(),knot()];
+/* lado libre de cada estación */
+var side=[1,-1,1,0,-1,0,1];
+models.forEach(function(m,i){scene.add(m)});
+var mobile=false;
+function size(){var w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();mobile=w<=820;
+  var half=Math.tan(cam.fov*Math.PI/360)*13*cam.aspect;
+  models.forEach(function(m,i){var s=mobile?.5:Math.min(1,cam.aspect*.68);m.scale.setScalar(side[i]?s:s*1.2);m.position.set(mobile?0:side[i]*half*.5,mobile?3.2:0,-i*GAP)});}
+addEventListener('resize',size);size();
+/* progreso continuo en unidades de sección, aunque midan distinto */
+function progress(){var mid=scrollY+innerHeight/2,c=secs.map(function(s){return s.offsetTop+s.offsetHeight/2});
+  if(mid<=c[0])return 0;for(var i=1;i<c.length;i++)if(mid<=c[i])return i-1+(mid-c[i-1])/(c[i]-c[i-1]);return c.length-1}
+var cur=progress(),mx=0,my=0;
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function frame(t){
+  t=t/1000||0;var goal=progress();cur+=(goal-cur)*(reduce?1:.08);
+  var i=Math.floor(cur),f=cur-i;f=f*f*(3-2*f);var at=i+f;
+  cam.position.set(reduce?0:Math.sin(at*Math.PI)*1.6+mx*1.2,reduce?0:-my*.8,13-at*GAP);
+  cam.lookAt(0,0,cam.position.z-13);
+  models.forEach(function(m,k){
+    m.visible=Math.abs(k-cur)<.85;if(!m.visible||reduce)return;
+    if(k<2){m.rotation.y=Math.sin(t*.5)*.3+(k-cur)*1.6+mx*.5;m.userData.scan.position.y=Math.sin(t*1.4+k)*3.3}
+    else{m.rotation.y=t*.18+(cur-k)*1.8;m.rotation.x=Math.sin(t*.3)*.15}
+  });
+  /* en secciones de tarjetas, la escena baja de intensidad */
+  var dim=secs[Math.round(cur)].classList.contains('wide');
+  renderer.domElement.style.opacity=dim?.4:(mobile&&Math.round(cur)>0?.35:1);
+  if(!reduce)rings.forEach(function(r,k){r.rotation.z=k*.22+t*.05});
+  renderer.render(scene,cam);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
